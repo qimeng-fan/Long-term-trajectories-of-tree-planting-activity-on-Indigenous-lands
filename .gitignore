@@ -1,0 +1,16 @@
+# Raw and derived datasets are not distributed with the repository.
+data/
+
+# Generated analysis products.
+results/
+figures/
+
+# R / RStudio local files.
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# OS files.
+.DS_Store
+Thumbs.db

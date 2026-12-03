@@ -1,0 +1,55 @@
+The space-time cube and Emerging Hot Spot Analysis (EHSA) outputs were produced in ArcGIS Pro 3.0.2.
+
+Prepare planted-tree points
+
+1. Use the SDPT v2.0 planted-tree polygons and the plantedYear field.
+2. Project the data to Mollweide.
+3. Create a date field from plantedYear, using 1 January of each planting year.
+4. Convert polygons to points with Feature To Point, keeping points inside the source polygons.
+5. Process the points by country using ISO3 country codes.
+
+Space-time cube and EHSA
+
+Run Create Space Time Cube By Aggregating Points for each country using:
+
+time step: 1 year
+spatial bin: 5 km
+bin statistic: COUNT
+
+Run Emerging Hot Spot Analysis on each space-time cube using COUNT as the analysis variable.
+
+Parameters not specified above were left at the ArcGIS defaults.
+
+Save the country-level EHSA outputs using ISO3 file names, for example BRA.shp and USA.shp.
+
+The ArcGIS CATEGORY field is regrouped as follows:
+
+Study class          CATEGORY
+Recent hot           1, 2
+Long-term hot        3, 4, 5
+Recurrent hot        6, 7
+Historical hot       8
+No clear pattern     0
+Recent cold          -1, -2
+Long-term cold       -3, -4, -5
+Recurrent cold       -6, -7
+Historical cold      -8
+
+Spatial-scale sensitivity
+
+Repeat the same workflow at 1, 5, and 10 km for:
+
+USA, BRA, AUS, IND, IDN, CAN, ETH, BGD
+
+For R/figures/scale_sensitivity.R, place the DBF outputs in:
+
+data/ehsa_scale/
+|-- 1km/
+|-- 5km/
+`-- 10km/
+
+Use lower-case ISO3 and scale in the file names, for example:
+
+usa1km.dbf
+usa5km.dbf
+usa10km.dbf
